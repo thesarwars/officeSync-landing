@@ -1,0 +1,11 @@
+services:
+  officesync-landing:
+    build:
+      context: .
+      args:
+        - NEXT_PUBLIC_APP_URL=${NEXT_PUBLIC_APP_URL}
+    ports:
+      - "3001:3001"
+    restart: unless-stopped
+    environment:
+      - NEXT_PUBLIC_APP_URL=${NEXT_PUBLIC_APP_URL}
