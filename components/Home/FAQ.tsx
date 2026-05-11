@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import FadeIn from "@/components/shared/FadeIn";
 
 const FAQ_ITEMS = [
   {
@@ -34,15 +35,21 @@ export default function FAQ() {
         
         {/* Section Header */}
         <div className="text-center max-w-[1000px] mx-auto mb-16 lg:mb-24">
-          <span className="text-[13px] font-extrabold text-[#2563eb] tracking-[0.2em] uppercase mb-5 block">
-            FAQ
-          </span>
-          <h2 className="text-[30px] sm:text-[38px] md:text-[46px] lg:text-[42px] xl:text-[48px] font-black text-gray-900 leading-[1.15] mb-8">
-            Frequently Asked Questions
-          </h2>
-          <p className="text-[16px] sm:text-[18px] text-gray-500 leading-relaxed max-w-[650px] mx-auto">
-            Everything you need to know about optimizing your team&apos;s productivity with OfficeSyncPro.
-          </p>
+          <FadeIn delay={0}>
+            <span className="text-[13px] font-extrabold text-[#2563eb] tracking-[0.2em] uppercase mb-5 block">
+              FAQ
+            </span>
+          </FadeIn>
+          <FadeIn delay={0.1}>
+            <h2 className="text-[30px] sm:text-[38px] md:text-[46px] lg:text-[42px] xl:text-[48px] font-black text-gray-900 leading-[1.15] mb-8">
+              Frequently Asked Questions
+            </h2>
+          </FadeIn>
+          <FadeIn delay={0.2}>
+            <p className="text-[16px] sm:text-[18px] text-gray-500 leading-relaxed max-w-[650px] mx-auto">
+              Everything you need to know about optimizing your team&apos;s productivity with OfficeSyncPro.
+            </p>
+          </FadeIn>
         </div>
 
         {/* FAQ Accordion */}
@@ -50,46 +57,45 @@ export default function FAQ() {
           {FAQ_ITEMS.map((item, idx) => {
             const isOpen = openIndex === idx;
             return (
-              <div
-                key={idx}
-                className={`group border rounded-2xl transition-all duration-300 ${
-                  isOpen 
-                    ? "border-blue-100 bg-blue-50/20 shadow-sm" 
-                    : "border-gray-100 bg-white hover:border-gray-200"
-                }`}
-              >
-                <button
-                  onClick={() => setOpenIndex(isOpen ? null : idx)}
-                  className="w-full flex items-center justify-between p-6 sm:p-8 text-left transition-all duration-300"
-                >
-                  <span className={`text-[17px] sm:text-[19px] font-bold transition-colors duration-300 ${
-                    isOpen ? "text-[#2563eb]" : "text-gray-900"
-                  }`}>
-                    {item.question}
-                  </span>
-                  <div className={`w-8 h-8 rounded-full border flex items-center justify-center shrink-0 transition-all duration-300 ${
-                    isOpen 
-                      ? "bg-[#2563eb] border-[#2563eb] text-white rotate-180" 
-                      : "bg-white border-gray-100 text-gray-400 group-hover:border-gray-300"
-                  }`}>
-                    <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M19 9l-7 7-7-7" />
-                    </svg>
-                  </div>
-                </button>
-                
-                <div 
-                  className={`overflow-hidden transition-all duration-500 ease-in-out ${
-                    isOpen ? "max-h-[500px] opacity-100" : "max-h-0 opacity-0"
+              <FadeIn key={idx} delay={idx * 0.07}>
+                <div
+                  className={`group border rounded-2xl transition-all duration-300 ${
+                    isOpen
+                      ? "border-blue-100 bg-blue-50/20 shadow-sm"
+                      : "border-gray-100 bg-white hover:border-gray-200"
                   }`}
                 >
-                  <div className="px-6 sm:px-8 pb-8 pt-0">
-                    <p className="text-[15.5px] sm:text-[16.5px] text-gray-500 leading-relaxed max-w-[750px] font-medium">
-                      {item.answer}
-                    </p>
+                  <button
+                    onClick={() => setOpenIndex(isOpen ? null : idx)}
+                    className="w-full flex items-center justify-between p-6 sm:p-8 text-left transition-all duration-300"
+                  >
+                    <span className={`text-[17px] sm:text-[19px] font-bold transition-colors duration-300 ${
+                      isOpen ? "text-[#2563eb]" : "text-gray-900"
+                    }`}>
+                      {item.question}
+                    </span>
+                    <div className={`w-8 h-8 rounded-full border flex items-center justify-center shrink-0 transition-all duration-300 ${
+                      isOpen
+                        ? "bg-[#2563eb] border-[#2563eb] text-white rotate-180"
+                        : "bg-white border-gray-100 text-gray-400 group-hover:border-gray-300"
+                    }`}>
+                      <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M19 9l-7 7-7-7" />
+                      </svg>
+                    </div>
+                  </button>
+
+                  <div className={`overflow-hidden transition-all duration-500 ease-in-out ${
+                    isOpen ? "max-h-[500px] opacity-100" : "max-h-0 opacity-0"
+                  }`}>
+                    <div className="px-6 sm:px-8 pb-8 pt-0">
+                      <p className="text-[15.5px] sm:text-[16.5px] text-gray-500 leading-relaxed max-w-[750px] font-medium">
+                        {item.answer}
+                      </p>
+                    </div>
                   </div>
                 </div>
-              </div>
+              </FadeIn>
             );
           })}
         </div>

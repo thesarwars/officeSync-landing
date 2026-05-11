@@ -56,6 +56,8 @@ const MODERN_FEATURES = [
   },
 ];
 
+import FadeIn from "@/components/shared/FadeIn";
+
 export default function ModernTeams() {
   return (
     <section id="modern-teams" className="w-full py-24 lg:py-32 bg-[#f8fbff] overflow-hidden">
@@ -63,40 +65,41 @@ export default function ModernTeams() {
         
         {/* Section Header */}
         <div className="text-center max-w-[1000px] mx-auto mb-16 lg:mb-24">
-          <span className="text-[13px] font-extrabold text-[#2563eb] tracking-[0.2em] uppercase mb-5 block">
-            Built for Modern Teams
-          </span>
-          <h2 className="text-[30px] sm:text-[38px] md:text-[46px] lg:text-[42px] xl:text-[48px] font-black text-gray-900 leading-[1.15] mb-8">
-            Built for startups and remote <br className="hidden lg:block" />
-            teams that move fast.
-          </h2>
-          <p className="text-[16px] sm:text-[18px] text-gray-500 leading-relaxed max-w-[700px] mx-auto">
-            Modern teams don&apos;t work in one office, one timezone, or one tool. 
-            OfficeSyncPro keeps everyone aligned by connecting conversations with structure.
-          </p>
+          <FadeIn delay={0}>
+            <span className="text-[13px] font-extrabold text-[#2563eb] tracking-[0.2em] uppercase mb-5 block">
+              Built for Modern Teams
+            </span>
+          </FadeIn>
+          <FadeIn delay={0.1}>
+            <h2 className="text-[30px] sm:text-[38px] md:text-[46px] lg:text-[42px] xl:text-[48px] font-black text-gray-900 leading-[1.15] mb-8">
+              Built for startups and remote <br className="hidden lg:block" />
+              teams that move fast.
+            </h2>
+          </FadeIn>
+          <FadeIn delay={0.2}>
+            <p className="text-[16px] sm:text-[18px] text-gray-500 leading-relaxed max-w-[700px] mx-auto">
+              Modern teams don&apos;t work in one office, one timezone, or one tool. 
+              OfficeSyncPro keeps everyone aligned by connecting conversations with structure.
+            </p>
+          </FadeIn>
         </div>
 
         {/* Feature Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
           {MODERN_FEATURES.map((feature, idx) => (
-            <div
-              key={idx}
-              className="group bg-white rounded-3xl p-8 lg:p-10 border border-gray-100 shadow-[0_15px_40px_rgba(0,0,0,0.03)] hover:shadow-[0_40px_80px_rgba(0,0,0,0.08)] transition-all duration-500 hover:-translate-y-1.5"
-            >
-              {/* Icon Container */}
-              <div className="w-12 h-12 rounded-xl bg-[#2563eb] flex items-center justify-center mb-8 shadow-lg shadow-blue-200/50 group-hover:scale-110 transition-transform duration-300">
-                {feature.icon}
+            <FadeIn key={idx} delay={idx * 0.08}>
+              <div className="group bg-white rounded-3xl p-8 lg:p-10 border border-gray-100 shadow-[0_15px_40px_rgba(0,0,0,0.03)] hover:shadow-[0_40px_80px_rgba(0,0,0,0.08)] transition-all duration-500 hover:-translate-y-1.5">
+                <div className="w-12 h-12 rounded-xl bg-[#2563eb] flex items-center justify-center mb-8 shadow-lg shadow-blue-200/50 group-hover:scale-110 transition-transform duration-300">
+                  {feature.icon}
+                </div>
+                <h3 className="text-[19px] lg:text-[21px] font-black text-gray-900 mb-4 group-hover:text-[#2563eb] transition-colors duration-300">
+                  {feature.title}
+                </h3>
+                <p className="text-[15px] lg:text-[16px] text-gray-500 leading-relaxed font-medium">
+                  {feature.description}
+                </p>
               </div>
-
-              {/* Content */}
-              <h3 className="text-[19px] lg:text-[21px] font-black text-gray-900 mb-4 group-hover:text-[#2563eb] transition-colors duration-300">
-                {feature.title}
-              </h3>
-              
-              <p className="text-[15px] lg:text-[16px] text-gray-500 leading-relaxed font-medium">
-                {feature.description}
-              </p>
-            </div>
+            </FadeIn>
           ))}
         </div>
 

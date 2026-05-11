@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import FadeIn from "@/components/shared/FadeIn";
 
 export default function BannerComponent() {
   return (
@@ -43,44 +44,51 @@ export default function BannerComponent() {
           <div className="flex-1 w-full max-w-[600px] text-center lg:text-left">
 
             {/* "Now Live" badge */}
-            <div
-              className="inline-flex items-center gap-2 rounded-full px-4 py-[7px] mb-6 md:mb-8"
-              style={{
-                border: "1px solid #93c5fd",
-                backgroundColor: "rgba(219, 234, 254, 0.45)",
-              }}
-            >
-              <span className="w-2 h-2 rounded-full bg-[#3b82f6] shrink-0" />
-              <span className="text-[12px] sm:text-[13px] text-[#2563eb] font-semibold tracking-wide">
-                Now Live — Free to Start
-              </span>
-            </div>
+            <FadeIn delay={0}>
+              <div
+                className="inline-flex items-center gap-2 rounded-full px-4 py-[7px] mb-6 md:mb-8"
+                style={{
+                  border: "1px solid #93c5fd",
+                  backgroundColor: "rgba(219, 234, 254, 0.45)",
+                }}
+              >
+                <span className="w-2 h-2 rounded-full bg-[#3b82f6] shrink-0" />
+                <span className="text-[12px] sm:text-[13px] text-[#2563eb] font-semibold tracking-wide">
+                  Now Live — Free to Start
+                </span>
+              </div>
+            </FadeIn>
 
-            {/* H1 - Responsive Font Sizes */}
-            <h1
-              className="font-black tracking-tight text-gray-900 mb-6 leading-[1.1] 
-                         text-[30px] sm:text-[38px] md:text-[46px] lg:text-[42px] xl:text-[48px] "
-            >
-              <span className="sm:whitespace-nowrap">Turn scattered emails</span>
-              <br className="hidden sm:block" />
-              into{" "}
-              <span className="text-[#2563eb]">organized</span>
-              <br className="hidden sm:block" />
-              <span className="text-[#2563eb]">projects</span>
-              {" "}and
-              <br className="hidden sm:block" />
-              actionable tasks.
-            </h1>
+            {/* H1 */}
+            <FadeIn delay={0.1}>
+              <h1
+                className="font-black tracking-tight text-gray-900 mb-6 leading-[1.1] 
+                           text-[30px] sm:text-[38px] md:text-[46px] lg:text-[42px] xl:text-[48px] "
+              >
+                <span className="sm:whitespace-nowrap">Turn scattered emails</span>
+                <br className="hidden sm:block" />
+                into{" "}
+                <span className="text-[#2563eb]">organized</span>
+                <br className="hidden sm:block" />
+                <span className="text-[#2563eb]">projects</span>
+                {" "}and
+                <br className="hidden sm:block" />
+                actionable tasks.
+              </h1>
+            </FadeIn>
 
             {/* Sub-copy */}
-            <p className="text-[14px] sm:text-[15.5px] text-gray-500 leading-relaxed mb-8 md:mb-10 max-w-[480px] mx-auto lg:mx-0">
-              OfficeSyncPro connects your Outlook emails, meetings, and team
-              collaboration into one workspace, so your team always knows what
-              needs to happen next.
-            </p>
+            <FadeIn delay={0.2}>
+              <p className="text-[14px] sm:text-[15.5px] text-gray-500 leading-relaxed mb-8 md:mb-10 max-w-[480px] mx-auto lg:mx-0">
+                OfficeSyncPro connects your Outlook emails, meetings, and team
+                collaboration into one workspace, so your team always knows what
+                needs to happen next.
+              </p>
+            </FadeIn>
 
             {/* CTA Buttons */}
-            <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 mb-8">
+            <FadeIn delay={0.3}>
+              <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 mb-8">
 
               {/* Primary */}
               <Link
@@ -122,17 +130,20 @@ export default function BannerComponent() {
                 Sign in with Microsoft
               </Link>
             </div>
+            </FadeIn>
 
             {/* Trust line */}
-            <div className="flex flex-wrap items-center justify-center lg:justify-start gap-x-4 gap-y-2 text-[12px] sm:text-[13px] text-gray-400">
-              <span className="flex items-center gap-1.5">🔒 No credit card required</span>
-              <span className="hidden sm:inline">·</span>
-              <span className="flex items-center gap-1.5">Free forever plan available</span>
-            </div>
+            <FadeIn delay={0.4}>
+              <div className="flex flex-wrap items-center justify-center lg:justify-start gap-x-4 gap-y-2 text-[12px] sm:text-[13px] text-gray-400">
+                <span className="flex items-center gap-1.5">🔒 No credit card required</span>
+                <span className="hidden sm:inline">·</span>
+                <span className="flex items-center gap-1.5">Free forever plan available</span>
+              </div>
+            </FadeIn>
           </div>
 
           {/* ── Right: App Screenshot ── */}
-          <div className="flex-1 flex justify-center lg:justify-end w-full mb-8 lg:mb-0">
+          <FadeIn delay={0.2} direction="left" className="flex-1 flex justify-center lg:justify-end w-full mb-8 lg:mb-0">
             <div className="relative w-full max-w-[500px] sm:max-w-[600px] lg:max-w-[620px] xl:max-w-[700px]">
 
               {/* Browser frame */}
@@ -192,7 +203,7 @@ export default function BannerComponent() {
               </div>
 
             </div>
-          </div>
+          </FadeIn>
 
         </div>
       </div>

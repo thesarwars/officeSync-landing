@@ -37,11 +37,12 @@ const SECURITY_FEATURES = [
   },
 ];
 
+import FadeIn from "@/components/shared/FadeIn";
+
 export default function SecurityTrust() {
   return (
     <section id="security" className="relative w-full bg-[#020617] py-24 lg:py-32 overflow-hidden">
       
-      {/* Subtle Background Glow */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[80%] h-[80%] bg-[#2dd4bf]/5 blur-[120px] rounded-full pointer-events-none" />
 
       <div className="max-w-[1440px] mx-auto px-6 sm:px-8 lg:px-14">
@@ -49,48 +50,48 @@ export default function SecurityTrust() {
           
           {/* Left Side: Copy */}
           <div className="flex-1 w-full max-w-[580px]">
-            <div className="inline-flex items-center rounded-full px-4 py-1.5 mb-8 bg-[#134e4a]/30 border border-[#2dd4bf]/20">
-              <span className="text-[12px] md:text-[13px] font-bold text-[#2dd4bf] tracking-wider uppercase">
-                Security & Trust
-              </span>
-            </div>
-
-            <h2 className="text-[30px] sm:text-[38px] md:text-[46px] lg:text-[42px] xl:text-[48px] font-black text-white leading-[1.1] mb-8">
-              Built on secure Microsoft <br className="hidden lg:block" />
-              authentication.
-            </h2>
-
-            <p className="text-[16px] sm:text-[18px] text-gray-400 leading-relaxed mb-10 font-medium">
-              OfficeSyncPro integrates directly with Microsoft Identity and Outlook, 
-              ensuring secure authentication and reliable data protection. Each 
-              organization workspace is isolated and controlled through role-based 
-              permissions. Your team&apos;s information stays safe and organized.
-            </p>
+            <FadeIn delay={0}>
+              <div className="inline-flex items-center rounded-full px-4 py-1.5 mb-8 bg-[#134e4a]/30 border border-[#2dd4bf]/20">
+                <span className="text-[12px] md:text-[13px] font-bold text-[#2dd4bf] tracking-wider uppercase">
+                  Security & Trust
+                </span>
+              </div>
+            </FadeIn>
+            <FadeIn delay={0.1}>
+              <h2 className="text-[30px] sm:text-[38px] md:text-[46px] lg:text-[42px] xl:text-[48px] font-black text-white leading-[1.1] mb-8">
+                Built on secure Microsoft <br className="hidden lg:block" />
+                authentication.
+              </h2>
+            </FadeIn>
+            <FadeIn delay={0.2}>
+              <p className="text-[16px] sm:text-[18px] text-gray-400 leading-relaxed mb-10 font-medium">
+                OfficeSyncPro integrates directly with Microsoft Identity and Outlook, 
+                ensuring secure authentication and reliable data protection. Each 
+                organization workspace is isolated and controlled through role-based 
+                permissions. Your team&apos;s information stays safe and organized.
+              </p>
+            </FadeIn>
           </div>
 
           {/* Right Side: Security Features Stack */}
           <div className="flex-1 w-full max-w-[620px]">
             <div className="space-y-4">
               {SECURITY_FEATURES.map((feature, idx) => (
-                <div
-                  key={idx}
-                  className="group relative flex items-center gap-6 p-6 sm:p-7 rounded-[20px] bg-white/3 border border-white/5 hover:border-white/10 hover:bg-white/5 transition-all duration-300"
-                >
-                  {/* Icon Container */}
-                  <div className="w-11 h-11 rounded-xl bg-white/3 flex items-center justify-center shrink-0 border border-white/5 group-hover:border-[#2dd4bf]/30 transition-colors">
-                    {feature.icon}
+                <FadeIn key={idx} delay={idx * 0.1}>
+                  <div className="group relative flex items-center gap-6 p-6 sm:p-7 rounded-[20px] bg-white/3 border border-white/5 hover:border-white/10 hover:bg-white/5 transition-all duration-300">
+                    <div className="w-11 h-11 rounded-xl bg-white/3 flex items-center justify-center shrink-0 border border-white/5 group-hover:border-[#2dd4bf]/30 transition-colors">
+                      {feature.icon}
+                    </div>
+                    <div className="flex-1 min-w-0">
+                      <h4 className="text-[17px] sm:text-[18px] font-black text-white mb-1.5 tracking-tight group-hover:text-[#2dd4bf] transition-colors">
+                        {feature.title}
+                      </h4>
+                      <p className="text-[14px] sm:text-base text-gray-500 font-medium leading-relaxed">
+                        {feature.subtitle}
+                      </p>
+                    </div>
                   </div>
-
-                  {/* Content */}
-                  <div className="flex-1 min-w-0">
-                    <h4 className="text-[17px] sm:text-[18px] font-black text-white mb-1.5 tracking-tight group-hover:text-[#2dd4bf] transition-colors">
-                      {feature.title}
-                    </h4>
-                    <p className="text-[14px] sm:text-base text-gray-500 font-medium leading-relaxed">
-                      {feature.subtitle}
-                    </p>
-                  </div>
-                </div>
+                </FadeIn>
               ))}
             </div>
           </div>
