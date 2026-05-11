@@ -75,6 +75,8 @@ const MOCK_EMAILS = [
   },
 ];
 
+import FadeIn from "@/components/shared/FadeIn";
+
 export default function ProblemSection() {
   return (
     <section id="problem" className="relative w-full bg-[#030712] py-24 lg:py-32 overflow-hidden">
@@ -88,41 +90,49 @@ export default function ProblemSection() {
           
           {/* Left Column: Copy */}
           <div className="flex-1 text-center lg:text-left">
-            <div className="inline-flex items-center rounded-full px-4 py-1.5 mb-8 bg-[#2563eb]/10 border border-[#2563eb]/20">
-              <span className="text-[13px] font-bold text-[#3b82f6] tracking-wider uppercase">
-                The Problem
-              </span>
-            </div>
+            <FadeIn delay={0}>
+              <div className="inline-flex items-center rounded-full px-4 py-1.5 mb-8 bg-[#2563eb]/10 border border-[#2563eb]/20">
+                <span className="text-[13px] font-bold text-[#3b82f6] tracking-wider uppercase">
+                  The Problem
+                </span>
+              </div>
+            </FadeIn>
 
-            <h2 className="leading-[1.1] 
-                         text-[30px] sm:text-[38px] md:text-[46px] lg:text-[42px] xl:text-[48px]  font-black text-white  mb-8">
-              Work shouldn&apos;t disappear <br className="hidden sm:block" />
-              inside your inbox.
-            </h2>
+            <FadeIn delay={0.1}>
+              <h2 className="leading-[1.1] 
+                           text-[30px] sm:text-[38px] md:text-[46px] lg:text-[42px] xl:text-[48px]  font-black text-white  mb-8">
+                Work shouldn&apos;t disappear <br className="hidden sm:block" />
+                inside your inbox.
+              </h2>
+            </FadeIn>
 
-            <p className="text-[16px] sm:text-[18px] text-gray-400 leading-relaxed mb-10 max-w-[600px] mx-auto lg:mx-0">
-              Every team knows the feeling. An important email arrives, someone
-              replies, a task is mentioned somewhere in the thread — and then
-              more emails arrive, meetings happen, and suddenly no one remembers
-              who was supposed to do what.
-            </p>
+            <FadeIn delay={0.2}>
+              <p className="text-[16px] sm:text-[18px] text-gray-400 leading-relaxed mb-10 max-w-[600px] mx-auto lg:mx-0">
+                Every team knows the feeling. An important email arrives, someone
+                replies, a task is mentioned somewhere in the thread — and then
+                more emails arrive, meetings happen, and suddenly no one remembers
+                who was supposed to do what.
+              </p>
+            </FadeIn>
 
             <div className="space-y-4">
               {PROBLEMS.map((problem, idx) => (
-                <div key={idx} className="flex items-center gap-4 py-1">
-                  <div className="w-10 h-10 rounded-lg bg-[#1f2937] flex items-center justify-center text-gray-400 border border-gray-800/50">
-                    {problem.icon}
+                <FadeIn key={idx} delay={0.3 + idx * 0.08}>
+                  <div className="flex items-center gap-4 py-1">
+                    <div className="w-10 h-10 rounded-lg bg-[#1f2937] flex items-center justify-center text-gray-400 border border-gray-800/50">
+                      {problem.icon}
+                    </div>
+                    <span className="text-[16px] text-gray-300 font-medium text-left">
+                      {problem.text}
+                    </span>
                   </div>
-                  <span className="text-[16px] text-gray-300 font-medium text-left">
-                    {problem.text}
-                  </span>
-                </div>
+                </FadeIn>
               ))}
             </div>
           </div>
 
           {/* Right Column: Inbox Mockup */}
-          <div className="flex-1 w-full max-w-[600px]">
+          <FadeIn delay={0.2} direction="left" className="flex-1 w-full max-w-[600px]">
             <div className="relative group">
               {/* Outer Glow */}
               <div className="absolute -inset-1 bg-linear-to-r from-[#2563eb]/30 to-[#3b82f6]/30 blur-2xl opacity-20 group-hover:opacity-40 transition duration-500" />
@@ -186,7 +196,7 @@ export default function ProblemSection() {
 
               </div>
             </div>
-          </div>
+          </FadeIn>
 
         </div>
       </div>

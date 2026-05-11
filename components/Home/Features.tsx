@@ -1,4 +1,5 @@
 import Image from "next/image";
+import FadeIn from "@/components/shared/FadeIn";
 
 const FEATURE_DATA = [
   {
@@ -67,17 +68,23 @@ export default function Features() {
       {/* Section Header */}
       <div className="max-w-[1440px] mx-auto px-6 sm:px-8 lg:px-14 pt-24 lg:pt-32 mb-20 lg:mb-28">
         <div className="text-center max-w-[800px] mx-auto">
-          <span className="text-[13px] font-extrabold text-[#2563eb] tracking-[0.2em] uppercase mb-5 block">
-            Core Features
-          </span>
-          <h2 className="text-[30px] sm:text-[38px] md:text-[46px] lg:text-[42px] xl:text-[48px] font-black text-gray-900 leading-[1.1] mb-8">
-            One workspace for everything <br className="hidden lg:block" />
-            your team commits to.
-          </h2>
-          <p className="text-[16px] sm:text-[18px] text-gray-500 leading-relaxed max-w-[600px] mx-auto">
-            OfficeSyncPro brings your conversations, projects, and execution together
-            so nothing falls through the cracks.
-          </p>
+          <FadeIn delay={0}>
+            <span className="text-[13px] font-extrabold text-[#2563eb] tracking-[0.2em] uppercase mb-5 block">
+              Core Features
+            </span>
+          </FadeIn>
+          <FadeIn delay={0.1}>
+            <h2 className="text-[30px] sm:text-[38px] md:text-[46px] lg:text-[42px] xl:text-[48px] font-black text-gray-900 leading-[1.1] mb-8">
+              One workspace for everything <br className="hidden lg:block" />
+              your team commits to.
+            </h2>
+          </FadeIn>
+          <FadeIn delay={0.2}>
+            <p className="text-[16px] sm:text-[18px] text-gray-500 leading-relaxed max-w-[600px] mx-auto">
+              OfficeSyncPro brings your conversations, projects, and execution together
+              so nothing falls through the cracks.
+            </p>
+          </FadeIn>
         </div>
       </div>
 
@@ -93,8 +100,12 @@ export default function Features() {
             >
               
               {/* Copy Side */}
-              <div className="flex-1 w-full max-w-[540px] flex flex-col justify-center">
-                {/* Badge - Refined Mint Style */}
+              <FadeIn
+                delay={0}
+                direction={feature.reverse ? "right" : "left"}
+                className="flex-1 w-full max-w-[540px] flex flex-col justify-center"
+              >
+                {/* Badge */}
                 <div className="inline-flex w-fit items-center gap-2.5 rounded-full px-4 py-1.5 mb-7 bg-[#e2faf3] text-[#0d9488] border border-[#a7f3df]">
                   {feature.badgeIcon}
                   <span className="text-[13px] font-bold tracking-wide">
@@ -127,14 +138,16 @@ export default function Features() {
                     </li>
                   ))}
                 </ul>
-              </div>
+              </FadeIn>
 
-              {/* Image Side - Balanced with Content Height */}
-              <div className="flex-1 w-full lg:max-w-[700px] flex items-center">
+              {/* Image Side */}
+              <FadeIn
+                delay={0.15}
+                direction={feature.reverse ? "left" : "right"}
+                className="flex-1 w-full lg:max-w-[700px] flex items-center"
+              >
                 <div className="relative group w-full h-full lg:min-h-[440px]">
-                  {/* Subtle decorative glow behind image */}
                   <div className="absolute -inset-6 bg-emerald-50/40 blur-3xl rounded-full opacity-0 group-hover:opacity-100 transition duration-1000 -z-10" />
-                  
                   <div className="relative w-full h-full bg-white rounded-2xl overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.08)] border border-gray-100 sm:group-hover:translate-y-[-8px] transition translate-y-0 duration-500">
                     <Image
                       src={feature.image}
@@ -143,12 +156,10 @@ export default function Features() {
                       height={500}
                       className="w-full h-full object-cover object-top-left block transition duration-700 group-hover:scale-[1.03]"
                     />
-                    
-                    {/* Glass Overlay on image for elegance */}
                     <div className="absolute inset-0 bg-linear-to-tr from-blue-500/5 to-transparent pointer-events-none" />
                   </div>
                 </div>
-              </div>
+              </FadeIn>
 
             </div>
           ))}

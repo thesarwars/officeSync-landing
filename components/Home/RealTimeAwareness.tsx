@@ -45,6 +45,8 @@ const NOTIFICATIONS = [
   },
 ];
 
+import FadeIn from "@/components/shared/FadeIn";
+
 export default function RealTimeAwareness() {
   return (
     <section id="awareness" className="w-full py-24 lg:py-32 bg-white overflow-hidden">
@@ -53,59 +55,51 @@ export default function RealTimeAwareness() {
           
           {/* Left Side: Content */}
           <div className="flex-1 w-full max-w-[580px]">
-            <span className="text-[13px] font-extrabold text-[#2563eb] tracking-[0.2em] uppercase mb-5 block">
-              Real-Time Awareness
-            </span>
-            <h2 className="text-[30px] sm:text-[38px] md:text-[46px] lg:text-[42px] xl:text-[48px] font-black text-gray-900 leading-[1.15] mb-8">
-              Stay on top of work without <br className="hidden lg:block" />
-              checking five different tools.
-            </h2>
-            <p className="text-[16px] sm:text-[18px] text-gray-500 leading-relaxed max-w-[520px]">
-              OfficeSyncPro keeps your team informed the moment anything changes. 
-              Your team sees what matters the moment it happens.
-            </p>
+            <FadeIn delay={0}>
+              <span className="text-[13px] font-extrabold text-[#2563eb] tracking-[0.2em] uppercase mb-5 block">
+                Real-Time Awareness
+              </span>
+            </FadeIn>
+            <FadeIn delay={0.1}>
+              <h2 className="text-[30px] sm:text-[38px] md:text-[46px] lg:text-[42px] xl:text-[48px] font-black text-gray-900 leading-[1.15] mb-8">
+                Stay on top of work without <br className="hidden lg:block" />
+                checking five different tools.
+              </h2>
+            </FadeIn>
+            <FadeIn delay={0.2}>
+              <p className="text-[16px] sm:text-[18px] text-gray-500 leading-relaxed max-w-[520px]">
+                OfficeSyncPro keeps your team informed the moment anything changes. 
+                Your team sees what matters the moment it happens.
+              </p>
+            </FadeIn>
           </div>
 
           {/* Right Side: Notification Stack */}
           <div className="flex-1 w-full max-w-[620px]">
             <div className="space-y-4">
               {NOTIFICATIONS.map((item, idx) => (
-                <div
-                  key={idx}
-                  className="group relative bg-white rounded-2xl p-5 border border-gray-100/50 shadow-[0_10px_40px_rgba(0,0,0,0.03)] hover:shadow-[0_25px_60px_rgba(0,0,0,0.08)] transition-all duration-500 hover:-translate-y-1 overflow-hidden"
-                >
-                  {/* Subtle hover background highlight */}
-                  <div className="absolute inset-0 bg-linear-to-r from-gray-50/0 to-gray-50/50 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
-
-                  <div className="relative z-10 flex items-center gap-5">
-                    {/* Icon Container */}
-                    <div className={`w-12 h-12 rounded-xl ${item.bgColor} flex items-center justify-center shrink-0`}>
-                      {item.icon}
-                    </div>
-
-                    {/* Content */}
-                    <div className="flex-1 min-w-0">
-                      <div className="flex items-center justify-between gap-4 mb-1">
-                        <h4 className="text-[14px] font-bold text-gray-900 truncate">
-                          {item.type}
-                        </h4>
-                        <span className="text-[11px] font-bold text-gray-400 uppercase tracking-wider shrink-0">
-                          {item.time}
-                        </span>
+                <FadeIn key={idx} delay={idx * 0.1}>
+                  <div className="group relative bg-white rounded-2xl p-5 border border-gray-100/50 shadow-[0_10px_40px_rgba(0,0,0,0.03)] hover:shadow-[0_25px_60px_rgba(0,0,0,0.08)] transition-all duration-500 hover:-translate-y-1 overflow-hidden">
+                    <div className="absolute inset-0 bg-linear-to-r from-gray-50/0 to-gray-50/50 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
+                    <div className="relative z-10 flex items-center gap-5">
+                      <div className={`w-12 h-12 rounded-xl ${item.bgColor} flex items-center justify-center shrink-0`}>
+                        {item.icon}
                       </div>
-                      <p className="text-[14px] text-gray-500 font-medium leading-relaxed truncate group-hover:text-gray-600 transition-colors">
-                        {item.content}
-                      </p>
+                      <div className="flex-1 min-w-0">
+                        <div className="flex items-center justify-between gap-4 mb-1">
+                          <h4 className="text-[14px] font-bold text-gray-900 truncate">{item.type}</h4>
+                          <span className="text-[11px] font-bold text-gray-400 uppercase tracking-wider shrink-0">{item.time}</span>
+                        </div>
+                        <p className="text-[14px] text-gray-500 font-medium leading-relaxed truncate group-hover:text-gray-600 transition-colors">
+                          {item.content}
+                        </p>
+                      </div>
+                      <div className="w-1.5 h-1.5 rounded-full bg-blue-500 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
                     </div>
-
-                    {/* Indicators */}
-                    <div className="w-1.5 h-1.5 rounded-full bg-blue-500 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
                   </div>
-                </div>
+                </FadeIn>
               ))}
             </div>
-
-            {/* Decorative background shadow for the stack */}
             <div className="mt-8 flex justify-center">
               <div className="h-px w-4/5 bg-linear-to-r from-transparent via-gray-100 to-transparent" />
             </div>
