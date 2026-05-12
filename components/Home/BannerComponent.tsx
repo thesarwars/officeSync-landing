@@ -1,8 +1,40 @@
+"use client";
+
+import { useState, useRef, useCallback, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import FadeIn from "@/components/shared/FadeIn";
 
+const VIDEO_URL =
+  "https://res.cloudinary.com/dxg91qx46/video/upload/v1778584099/OfficeSyncPro_HD_cfrfne.mp4";
+
 export default function BannerComponent() {
+  const [isPlaying, setIsPlaying] = useState(false);
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  // Clean up timer on unmount
+  useEffect(() => {
+    return () => {
+      if (timerRef.current) clearTimeout(timerRef.current);
+    };
+  }, []);
+
+  const handlePlay = useCallback(() => {
+    setIsPlaying(true);
+    // Clear any existing timer before setting a new one
+    if (timerRef.current) clearTimeout(timerRef.current);
+    // Give the video element a tick to mount, then play
+    timerRef.current = setTimeout(() => {
+      videoRef.current?.play();
+      timerRef.current = null;
+    }, 100);
+  }, []);
+
+  const handleVideoEnd = useCallback(() => {
+    setIsPlaying(false);
+  }, []);
+
   return (
     <section
       id="home"
@@ -142,7 +174,7 @@ export default function BannerComponent() {
             </FadeIn>
           </div>
 
-          {/* ── Right: App Screenshot ── */}
+          {/* ── Right: Video Preview ── */}
           <FadeIn delay={0.2} direction="left" className="flex-1 flex justify-center lg:justify-end w-full mb-8 lg:mb-0">
             <div className="relative w-full max-w-[500px] sm:max-w-[600px] lg:max-w-[620px] xl:max-w-[700px]">
 
@@ -165,41 +197,97 @@ export default function BannerComponent() {
                   </div>
                 </div>
 
-                {/* Screenshot */}
-                <Image
-                  src="/assets/banner1.png"
-                  alt="OfficeSyncPro Dashboard Preview"
-                  width={700}
-                  height={440}
-                  priority
-                  className="w-full h-auto object-cover object-top block"
-                />
-              </div>
+                {/* Video / Thumbnail area */}
+                <div className="relative w-full aspect-700/440 bg-gray-900">
 
-              {/* Floating "Email → Project" badge */}
-              <div
-                className="absolute -bottom-4 right-4 sm:-bottom-5 sm:left-7 flex items-center gap-2 bg-white rounded-lg sm:rounded-xl px-3 sm:px-4 py-2 sm:py-3 shadow-lg border border-gray-100"
-                style={{
-                  boxShadow: "0 6px 24px rgba(0,0,0,0.10)",
-                }}
-              >
-                <div className="w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-[#2563eb] flex items-center justify-center shrink-0">
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    viewBox="0 0 20 20"
-                    fill="white"
-                    className="w-3.5 h-3.5 sm:w-4 sm:h-4"
+                  {/* Thumbnail (visible when NOT playing) */}
+                  <div
+                    className="absolute inset-0 transition-opacity duration-500 ease-in-out"
+                    style={{
+                      opacity: isPlaying ? 0 : 1,
+                      pointerEvents: isPlaying ? "none" : "auto",
+                    }}
                   >
-                    <path
-                      fillRule="evenodd"
-                      d="M16.704 4.153a.75.75 0 0 1 .143 1.052l-8 10.5a.75.75 0 0 1-1.127.075l-4.5-4.5a.75.75 0 0 1 1.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 0 1 1.05-.143Z"
-                      clipRule="evenodd"
+                    {/* Image with reduced opacity */}
+                    <Image
+                      src="/assets/banner1.png"
+                      alt="OfficeSyncPro Dashboard Preview"
+                      width={700}
+                      height={440}
+                      priority
+                      className="w-full h-full object-cover object-top"
+                      style={{ opacity: 0.55 }}
                     />
-                  </svg>
+
+                    {/* Dark gradient overlay for depth */}
+                    <div
+                      className="absolute inset-0"
+                      style={{
+                        background:
+                          "radial-gradient(circle at center, rgba(15,23,42,0.15) 0%, rgba(15,23,42,0.40) 100%)",
+                      }}
+                    />
+
+                    {/* Play button */}
+                    <button
+                      onClick={handlePlay}
+                      aria-label="Play video"
+                      className="absolute inset-0 flex items-center justify-center group cursor-pointer"
+                    >
+                      {/* Pulsing glow ring */}
+                      <span
+                        className="absolute w-[72px] h-[72px] sm:w-[88px] sm:h-[88px] rounded-full"
+                        style={{
+                          background: "rgba(37, 99, 235, 0.20)",
+                          animation: "pulseGlow 2.4s ease-in-out infinite",
+                        }}
+                      />
+
+                      {/* Button circle */}
+                      <span
+                        className="relative flex items-center justify-center w-[56px] h-[56px] sm:w-[68px] sm:h-[68px] rounded-full transition-all duration-300 group-hover:scale-110"
+                        style={{
+                          background: "linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%)",
+                          boxShadow:
+                            "0 8px 32px rgba(37,99,235,0.40), 0 0 0 4px rgba(255,255,255,0.25)",
+                        }}
+                      >
+                        {/* Play triangle */}
+                        <svg
+                          xmlns="http://www.w3.org/2000/svg"
+                          viewBox="0 0 24 24"
+                          fill="white"
+                          className="w-6 h-6 sm:w-7 sm:h-7 ml-[3px]"
+                        >
+                          <path d="M8 5.14v14.72a1 1 0 0 0 1.5.86l11.5-7.36a1 1 0 0 0 0-1.72L9.5 4.28A1 1 0 0 0 8 5.14Z" />
+                        </svg>
+                      </span>
+
+                      {/* "Watch Demo" label */}
+                      <span
+                        className="absolute mt-[110px] sm:mt-[130px] text-[11px] sm:text-[12px] font-semibold tracking-wider uppercase text-white/90 select-none"
+                        style={{ textShadow: "0 1px 4px rgba(0,0,0,0.5)" }}
+                      >
+                        Watch Demo
+                      </span>
+                    </button>
+                  </div>
+
+                  {/* Video (visible when playing) */}
+                  {isPlaying && (
+                    <video
+                      ref={videoRef}
+                      src={VIDEO_URL}
+                      controls
+                      playsInline
+                      onEnded={handleVideoEnd}
+                      className="absolute inset-0 w-full h-full object-cover"
+                      style={{
+                        animation: "fadeInVideo 0.5s ease-in-out forwards",
+                      }}
+                    />
+                  )}
                 </div>
-                <span className="text-[11px] sm:text-[13px] font-semibold text-gray-800 whitespace-nowrap">
-                  Email → Project in 1 click
-                </span>
               </div>
 
             </div>
@@ -207,6 +295,28 @@ export default function BannerComponent() {
 
         </div>
       </div>
+
+      {/* Keyframe animations */}
+      <style>{`
+        @keyframes pulseGlow {
+          0%, 100% {
+            transform: scale(1);
+            opacity: 0.6;
+          }
+          50% {
+            transform: scale(1.25);
+            opacity: 0;
+          }
+        }
+        @keyframes fadeInVideo {
+          from {
+            opacity: 0;
+          }
+          to {
+            opacity: 1;
+          }
+        }
+      `}</style>
     </section>
   );
 }
