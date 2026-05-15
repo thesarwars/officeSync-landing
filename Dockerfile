@@ -1,13 +1,13 @@
 # Stage 1: Dependencies
 FROM node:22-alpine AS deps
-RUN npm install -g pnpm
+RUN corepack prepare pnpm@latest --activate
 WORKDIR /app
 COPY package.json pnpm-lock.yaml ./
-RUN pnpm install --frozen-lockfile
+RUN pnpm install --frozen-lockfile --approve-builds
 
 # Stage 2: Build
 FROM node:22-alpine AS builder
-RUN npm install -g pnpm
+RUN corepack prepare pnpm@latest --activate
 WORKDIR /app
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
