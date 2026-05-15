@@ -4,22 +4,28 @@ FROM node:22-alpine AS deps
 # ensure corepack is enabled and pnpm is available
 RUN corepack enable && corepack prepare pnpm@latest --activate
 
-# native build tools required for sharp on Alpine (musl)
+# native build tools required for packages with native addons (sharp, etc.)
 RUN apk add --no-cache \
     python3 \
     make \
     g++ \
+    build-base \
+    vips-dev \
+    fftw-dev \
+    pkgconfig \
     libc6-compat
 
 WORKDIR /app
 COPY package.json pnpm-lock.yaml ./
 
 # approve native build scripts non-interactively and install
+ENV PNPM_ALLOW_BUILD_SCRIPTS=true
 RUN pnpm install --frozen-lockfile --approve-builds
 
 # Stage 2: Build
 FROM node:22-alpine AS builder
 RUN corepack enable && corepack prepare pnpm@latest --activate
+
 WORKDIR /app
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
@@ -32,7 +38,7 @@ ENV NODE_ENV=production
 
 # create non-root user
 RUN addgroup --system --gid 1001 officesync && \
-    adduser --system --uid 1001 osclient
+    adduser --system --uid 1001 --ingroup officesync osclient
 
 # copy build artifacts and runtime deps from builder
 COPY --from=builder /app/public ./public
