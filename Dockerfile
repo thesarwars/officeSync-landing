@@ -1,6 +1,15 @@
 # Stage 1: Dependencies
 FROM node:22-alpine AS deps
+
+# native deps required for sharp on Alpine
+RUN apk add --no-cache \
+    python3 \
+    make \
+    g++ \
+    libc6-compat
+
 RUN corepack prepare pnpm@latest --activate
+
 WORKDIR /app
 COPY package.json pnpm-lock.yaml ./
 RUN pnpm install --frozen-lockfile --approve-builds
