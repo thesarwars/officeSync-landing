@@ -7,6 +7,7 @@ import TeamCollaboration from "@/components/Home/TeamCollaboration";
 import RealTimeAwareness from "@/components/Home/RealTimeAwareness";
 import ModernTeams from "@/components/Home/ModernTeams";
 import SecurityTrust from "@/components/Home/SecurityTrust";
+import Pricing from "@/components/Home/Pricing";
 import FAQ from "@/components/Home/FAQ";
 import BottomCTA from "@/components/Home/BottomCTA";
 
@@ -22,6 +23,7 @@ export default function HomePage() {
       <RealTimeAwareness />
       <ModernTeams />
       <SecurityTrust />
+      <Pricing />
       <FAQ />
       <BottomCTA />
     </main>
