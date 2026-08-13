@@ -8,6 +8,7 @@ const NAV_LINKS = [
   { label: "HOME", href: "#home" },
   { label: "HOW IT WORKS", href: "#how-it-works" },
   { label: "FEATURES", href: "#features" },
+  { label: "PRICING", href: "#pricing" },
   { label: "FAQ", href: "#faq" },
 ];
 
@@ -20,10 +21,13 @@ export default function Navbar() {
     const handleScroll = () => {
       setScrolled(window.scrollY > 10);
 
+      // Must stay in step with NAV_LINKS: this map is what lights the active underline
+      // as the page scrolls, so a nav entry missing from here renders but never activates.
       const sectionMap: Record<string, string> = {
         home: "HOME",
         features: "FEATURES",
         "how-it-works": "HOW IT WORKS",
+        pricing: "PRICING",
         faq: "FAQ",
       };
 
