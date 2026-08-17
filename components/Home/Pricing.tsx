@@ -25,10 +25,24 @@ import FadeIn from "@/components/shared/FadeIn";
  * Only the two raw prices are stored per plan. Everything shown — the yearly saving, the
  * per-month equivalent of a yearly plan — is derived from them below, so editing a price
  * cannot leave a stale "save 15%" claim next to it.
+ *
+ * `code` is the one field that is not cosmetic: it is sent to the app as `?plan=`, looked
+ * up against `plans.code`, and turned into a Stripe price. Renaming a tier here without
+ * renaming it in the database breaks checkout for that card.
  */
 
 /** Enterprise is negotiated, so its card sends the visitor to a person rather than a signup. */
 const ENTERPRISE_CONTACT_EMAIL = "pm_atlas@quantumsoftwareinc.onmicrosoft.com";
+
+/**
+ * Where the product lives. This is a separate deployment from the marketing site, so every
+ * CTA is a cross-origin link rather than a route.
+ *
+ * `NEXT_PUBLIC_*` values are inlined by `next build`, so this is fixed per image — the
+ * Dockerfile takes it as a build arg (docker-compose.yml already passes one) and stage is
+ * the fallback for a local `pnpm dev` with no env file.
+ */
+const APP_URL = process.env.NEXT_PUBLIC_APP_URL ?? "https://stage.officesyncpro.com";
 
 type BillingCycle = "monthly" | "yearly";
 
@@ -37,8 +51,12 @@ const CYCLES: { value: BillingCycle; label: string }[] = [
   { value: "yearly", label: "Yearly" },
 ];
 
+type PlanCode = "free" | "pro" | "business" | "enterprise";
+
 interface PricingPlan {
   name: string;
+  /** Must match `plans.code` in the database — it is what the CTA sends to the app. */
+  code: PlanCode;
   /** Badge label and tone, matching the in-app `PLAN_PRESENTATION` map keyed on plan code. */
   badge: string;
   badgeClass: string;
@@ -46,7 +64,7 @@ interface PricingPlan {
   monthlyPrice: number | null;
   yearlyPrice: number | null;
   features: string[];
-  cta: { label: string; href: string };
+  ctaLabel: string;
   /** One card is visually lifted, the same tier the in-app chooser highlights. */
   highlighted: boolean;
 }
@@ -54,6 +72,7 @@ interface PricingPlan {
 const PLANS: PricingPlan[] = [
   {
     name: "Free",
+    code: "free",
     badge: "FREE",
     badgeClass: "bg-amber-50 text-amber-600",
     monthlyPrice: 0,
@@ -67,11 +86,12 @@ const PLANS: PricingPlan[] = [
       "Gantt charts",
       "90-day history",
     ],
-    cta: { label: "Get started", href: "#" },
+    ctaLabel: "Get started",
     highlighted: false,
   },
   {
     name: "Pro",
+    code: "pro",
     badge: "PRO",
     badgeClass: "bg-[#2563eb] text-white",
     monthlyPrice: 10,
@@ -85,11 +105,12 @@ const PLANS: PricingPlan[] = [
       "Gantt charts",
       "Advanced search",
     ],
-    cta: { label: "Get started", href: "#" },
+    ctaLabel: "Get started",
     highlighted: true,
   },
   {
     name: "Business",
+    code: "business",
     badge: "BUSINESS",
     badgeClass: "bg-purple-50 text-purple-600",
     monthlyPrice: 25,
@@ -103,11 +124,12 @@ const PLANS: PricingPlan[] = [
       "Gantt charts",
       "Advanced search",
     ],
-    cta: { label: "Get started", href: "#" },
+    ctaLabel: "Get started",
     highlighted: false,
   },
   {
     name: "Enterprise",
+    code: "enterprise",
     badge: "ADVANCE",
     badgeClass: "bg-green-50 text-green-600",
     monthlyPrice: null,
@@ -121,10 +143,25 @@ const PLANS: PricingPlan[] = [
       "Gantt charts",
       "Advanced search",
     ],
-    cta: { label: "Contact us", href: `mailto:${ENTERPRISE_CONTACT_EMAIL}` },
+    ctaLabel: "Contact us",
     highlighted: false,
   },
 ];
+
+/**
+ * Where a card's CTA sends the visitor.
+ *
+ * Free has no Stripe price, so it is a plain signup — the workspace is provisioned on Free
+ * at the end of onboarding, and no payment page is involved. Pro and Business carry the
+ * selected billing cycle into the app's `/subscribe` route, which resolves the customer's
+ * state (sign them up, finish onboarding, check they aren't already paying) before handing
+ * off to Stripe Checkout. Enterprise is negotiated, so it opens an email.
+ */
+const ctaHref = (plan: PricingPlan, cycle: BillingCycle): string => {
+  if (plan.code === "enterprise") return `mailto:${ENTERPRISE_CONTACT_EMAIL}`;
+  if (plan.code === "free") return `${APP_URL}/signup`;
+  return `${APP_URL}/subscribe?plan=${plan.code}&interval=${cycle === "yearly" ? "year" : "month"}`;
+};
 
 /** `$8.50`, but `$102` rather than `$102.00` — cents only appear when they exist. */
 const money = (amount: number): string =>
@@ -377,14 +414,15 @@ export default function Pricing() {
                   </ul>
 
                   <a
-                    href={plan.cta.href}
+                    href={ctaHref(plan, cycle)}
+                    aria-label={`${plan.ctaLabel} with the ${plan.name} plan`}
                     className={`mt-8 flex h-12 w-full items-center justify-center rounded-lg text-[14px] font-bold tracking-wide transition-colors duration-200 ${
                       plan.highlighted
                         ? "bg-white text-gray-950 hover:bg-gray-100"
                         : "bg-[#2563eb] text-white hover:bg-[#1d4ed8] active:bg-[#1e40af]"
                     }`}
                   >
-                    {plan.cta.label}
+                    {plan.ctaLabel}
                   </a>
                 </div>
               </FadeIn>
