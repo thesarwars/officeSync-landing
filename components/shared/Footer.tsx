@@ -34,11 +34,14 @@ const FOOTER_LINKS = [
   },
 ];
 
-const SOCIAL_LINKS = [
-  { icon: "/assets/facebook.png", label: "Facebook", href: "#" },
-  { icon: "/assets/instagram.png", label: "Instagram", href: "#" },
-  { icon: "/assets/youtube.png", label: "YouTube", href: "#" },
-];
+// Hidden until there are real profiles to point at — every one of these was an href="#",
+// so the row advertised social presence that does not exist yet. Kept rather than deleted
+// so restoring it is uncommenting two blocks, here and in the brand column below.
+// const SOCIAL_LINKS = [
+//   { icon: "/assets/facebook.png", label: "Facebook", href: "#" },
+//   { icon: "/assets/instagram.png", label: "Instagram", href: "#" },
+//   { icon: "/assets/youtube.png", label: "YouTube", href: "#" },
+// ];
 
 export default function Footer() {
   return (
@@ -59,13 +62,13 @@ export default function Footer() {
                 className="h-14 w-auto"
               />
             </Link>
-            <p className="text-[15px] text-gray-500 leading-relaxed mb-4">
+            <p className="text-[15px] text-gray-500 leading-relaxed">
               The only workspace that connects your email conversations directly
               to your project execution. Stop digging and start doing.
             </p>
-            
-            {/* Social Links */}
-            <div className="flex items-center gap-4">
+
+            {/* Social Links — hidden with SOCIAL_LINKS above until the accounts exist.
+            <div className="flex items-center gap-4 mt-4">
               {SOCIAL_LINKS.map((social) => (
                 <Link
                   key={social.label}
@@ -84,6 +87,7 @@ export default function Footer() {
                 </Link>
               ))}
             </div>
+            */}
           </div>
 
           {/* Links Columns */}
