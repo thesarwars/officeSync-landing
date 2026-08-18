@@ -30,11 +30,11 @@ WORKDIR /app
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
 
-# The app host the pricing CTAs point at. NEXT_PUBLIC_* values are inlined by `next build`,
-# so this has to be present in THIS stage — passing it only at `docker run` is too late, and
-# the image ends up frozen with whatever was set here. docker-compose.yml already forwards it
-# as a build arg; without the ARG below that arg was silently dropped and every build fell
-# back to the stage URL hardcoded in components/Home/Pricing.tsx.
+# The app host every CTA points at. NEXT_PUBLIC_* values are inlined by `next build`, so this
+# has to be present in THIS stage — passing it only at `docker run` is too late, and the image
+# ends up frozen with whatever was set here. docker-compose.yml already forwards it as a build
+# arg; without the ARG below that arg is silently dropped and the build falls back to the
+# default in lib/site.ts.
 ARG NEXT_PUBLIC_APP_URL
 ENV NEXT_PUBLIC_APP_URL=$NEXT_PUBLIC_APP_URL
 

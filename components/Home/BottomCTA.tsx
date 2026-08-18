@@ -1,4 +1,5 @@
 import FadeIn from "@/components/shared/FadeIn";
+import { SIGN_UP_URL, demoRequestMailto } from "@/lib/site";
 
 export default function BottomCTA() {
   return (
@@ -26,15 +27,23 @@ export default function BottomCTA() {
 
           <FadeIn delay={0.2}>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-5">
-              <button className="group relative px-8 py-5 bg-white text-gray-900 font-bold text-[17px] rounded-2xl shadow-[0_10px_30px_rgba(255,255,255,0.1)] hover:shadow-[0_20px_40px_rgba(255,255,255,0.2)] hover:-translate-y-1 transition-all duration-300 w-full sm:w-auto">
+              {/* Anchors, not buttons — both leave the marketing site. `inline-flex` +
+                  `justify-center` reproduce the box a `<button>` gave for free. */}
+              <a
+                href={SIGN_UP_URL}
+                className="group relative inline-flex items-center justify-center px-8 py-5 bg-white text-gray-900 font-bold text-[17px] rounded-2xl shadow-[0_10px_30px_rgba(255,255,255,0.1)] hover:shadow-[0_20px_40px_rgba(255,255,255,0.2)] hover:-translate-y-1 transition-all duration-300 w-full sm:w-auto"
+              >
                 <span className="flex items-center justify-center gap-2">
                   <span>🚀</span>
                   Start Your Free Trial
                 </span>
-              </button>
-              <button className="px-8 py-5 bg-transparent text-white font-bold text-[17px] rounded-2xl border border-white/20 hover:bg-white/5 hover:border-white/30 transition-all duration-300 w-full sm:w-auto">
+              </a>
+              <a
+                href={demoRequestMailto()}
+                className="inline-flex items-center justify-center px-8 py-5 bg-transparent text-white font-bold text-[17px] rounded-2xl border border-white/20 hover:bg-white/5 hover:border-white/30 transition-all duration-300 w-full sm:w-auto"
+              >
                 Schedule a Demo
-              </button>
+              </a>
             </div>
           </FadeIn>
 

@@ -1,13 +1,19 @@
 import Image from "next/image";
 import Link from "next/link";
 
+import { CONTACT_EMAIL } from "@/lib/site";
+
+// The footer renders on the legal pages too, where none of the home page's sections exist.
+// Root-relative fragments (`/#features`) resolve from any route — including the home page
+// itself, where Next treats them as a same-page hash — so they replace the bare `#features`
+// links that used to no-op everywhere but `/`.
 const FOOTER_LINKS = [
   {
     title: "PRODUCT",
     links: [
-      { name: "Features", href: "#features" },
-      { name: "How It Works", href: "#how-it-works" },
-      { name: "Product Walkthrough", href: "#walkthrough" },
+      { name: "Features", href: "/#features" },
+      { name: "How It Works", href: "/#how-it-works" },
+      { name: "Product Walkthrough", href: "/#walkthrough" },
     ],
   },
   {
@@ -15,24 +21,27 @@ const FOOTER_LINKS = [
     links: [
       { name: "About Us", href: "#" },
       { name: "Blog", href: "#" },
-      { name: "Contact", href: "#" },
+      { name: "Contact", href: `mailto:${CONTACT_EMAIL}` },
     ],
   },
   {
     title: "LEGAL",
     links: [
-      { name: "Privacy Policy", href: "#" },
-      { name: "Terms of Service", href: "#" },
-      { name: "Cookie Policy", href: "#" },
+      { name: "Privacy Policy", href: "/privacy-policy" },
+      { name: "Terms of Service", href: "/terms-of-service" },
+      { name: "Cookie Policy", href: "/cookie-policy" },
     ],
   },
 ];
 
-const SOCIAL_LINKS = [
-  { icon: "/assets/facebook.png", label: "Facebook", href: "#" },
-  { icon: "/assets/instagram.png", label: "Instagram", href: "#" },
-  { icon: "/assets/youtube.png", label: "YouTube", href: "#" },
-];
+// Hidden until there are real profiles to point at — every one of these was an href="#",
+// so the row advertised social presence that does not exist yet. Kept rather than deleted
+// so restoring it is uncommenting two blocks, here and in the brand column below.
+// const SOCIAL_LINKS = [
+//   { icon: "/assets/facebook.png", label: "Facebook", href: "#" },
+//   { icon: "/assets/instagram.png", label: "Instagram", href: "#" },
+//   { icon: "/assets/youtube.png", label: "YouTube", href: "#" },
+// ];
 
 export default function Footer() {
   return (
@@ -53,13 +62,13 @@ export default function Footer() {
                 className="h-14 w-auto"
               />
             </Link>
-            <p className="text-[15px] text-gray-500 leading-relaxed mb-4">
+            <p className="text-[15px] text-gray-500 leading-relaxed">
               The only workspace that connects your email conversations directly
               to your project execution. Stop digging and start doing.
             </p>
-            
-            {/* Social Links */}
-            <div className="flex items-center gap-4">
+
+            {/* Social Links — hidden with SOCIAL_LINKS above until the accounts exist.
+            <div className="flex items-center gap-4 mt-4">
               {SOCIAL_LINKS.map((social) => (
                 <Link
                   key={social.label}
@@ -78,6 +87,7 @@ export default function Footer() {
                 </Link>
               ))}
             </div>
+            */}
           </div>
 
           {/* Links Columns */}
@@ -88,16 +98,26 @@ export default function Footer() {
                   {group.title}
                 </h4>
                 <ul className="space-y-4">
-                  {group.links.map((link) => (
-                    <li key={link.name}>
-                      <Link
-                        href={link.href}
-                        className="text-[15px] text-gray-500 hover:text-[#2563eb] transition-colors font-medium"
-                      >
-                        {link.name}
-                      </Link>
-                    </li>
-                  ))}
+                  {group.links.map((link) => {
+                    const className =
+                      "text-[15px] text-gray-500 hover:text-[#2563eb] transition-colors font-medium";
+                    // `next/link` exists to route; a mailto: has nothing to route to, and
+                    // the rest of the site already uses plain anchors for links that leave
+                    // it.
+                    return (
+                      <li key={link.name}>
+                        {link.href.startsWith("mailto:") ? (
+                          <a href={link.href} className={className}>
+                            {link.name}
+                          </a>
+                        ) : (
+                          <Link href={link.href} className={className}>
+                            {link.name}
+                          </Link>
+                        )}
+                      </li>
+                    );
+                  })}
                 </ul>
               </div>
             ))}

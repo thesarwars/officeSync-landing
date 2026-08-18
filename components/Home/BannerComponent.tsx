@@ -2,8 +2,8 @@
 
 import { useState, useRef, useCallback, useEffect } from "react";
 import Image from "next/image";
-import Link from "next/link";
 import FadeIn from "@/components/shared/FadeIn";
+import { SIGN_IN_URL, SIGN_UP_URL } from "@/lib/site";
 
 const VIDEO_URL =
   "https://res.cloudinary.com/dxg91qx46/video/upload/v1778584099/OfficeSyncPro_HD_cfrfne.mp4";
@@ -122,9 +122,11 @@ export default function BannerComponent() {
             <FadeIn delay={0.3}>
               <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 mb-8">
 
-              {/* Primary */}
-              <Link
-                href="#"
+              {/* Primary — the app is a separate origin, so a plain anchor rather than
+                  `next/link`. `/signup` and not the bare origin: that redirects to the
+                  sign-in screen, which is not what a "free trial" button promises. */}
+              <a
+                href={SIGN_UP_URL}
                 className="inline-flex items-center justify-center gap-2.5 bg-[#2563eb] hover:bg-[#1d4ed8] active:bg-[#1e40af] 
                            text-white font-bold rounded-lg transition-colors duration-200 w-full sm:w-auto
                            text-[14px] sm:text-[15px] px-6 sm:px-7 py-[12px] sm:py-[14px] whitespace-nowrap lg:text-[13px] xl:text-[15px]"
@@ -139,11 +141,11 @@ export default function BannerComponent() {
                   <path d="M11.983 1.907a.75.75 0 0 0-1.292-.657l-8.5 9.5A.75.75 0 0 0 2.75 12h6.572l-1.305 6.093a.75.75 0 0 0 1.292.657l8.5-9.5A.75.75 0 0 0 17.25 8h-6.572l1.305-6.093Z" />
                 </svg>
                 Start Free Trial
-              </Link>
+              </a>
 
               {/* Secondary */}
-              <Link
-                href="#"
+              <a
+                href={SIGN_IN_URL}
                 className="inline-flex items-center justify-center gap-2.5 bg-white hover:bg-gray-50 
                            text-gray-800 font-semibold rounded-lg transition-all duration-200 w-full sm:w-auto
                            text-[14px] sm:text-[15px] px-6 sm:px-7 py-[12px] sm:py-[14px] whitespace-nowrap lg:text-[13px] xl:text-[15px]"
@@ -160,7 +162,7 @@ export default function BannerComponent() {
                   className="w-5 h-5 object-contain shrink-0"
                 />
                 Sign in with Microsoft
-              </Link>
+              </a>
             </div>
             </FadeIn>
 
@@ -193,7 +195,7 @@ export default function BannerComponent() {
                   <span className="w-2 h-2 sm:w-[11px] sm:h-[11px] rounded-full bg-[#febc2e] shrink-0" />
                   <span className="w-2 h-2 sm:w-[11px] sm:h-[11px] rounded-full bg-[#28c840] shrink-0" />
                   <div className="flex-1 mx-2 sm:mx-3 bg-white/80 border border-gray-200 rounded-md px-2 py-[3px] sm:py-[5px] text-[10px] sm:text-[11px] text-gray-400 text-center select-none truncate">
-                    stage.officesyncpro.com
+                    app.officesyncpro.com
                   </div>
                 </div>
 

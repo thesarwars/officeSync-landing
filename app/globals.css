@@ -51,3 +51,93 @@ body {
 .animate-fade-in {
   animation: fadeIn 0.8s ease-out forwards;
 }
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   Legal pages
+   ---------------------------------------------------------------------------
+   The privacy, terms and cookie pages are long-form prose. `@tailwindcss/typography`
+   is not a dependency of this project, so rather than add one for three routes, the
+   body copy is styled once here and the pages stay semantic HTML. Everything is
+   scoped under `.legal-prose`, so nothing here can leak into the marketing sections.
+   ───────────────────────────────────────────────────────────────────────────── */
+.legal-prose {
+  color: #4b5563;
+  font-size: 15.5px;
+  line-height: 1.75;
+}
+
+.legal-prose > * + * {
+  margin-top: 1rem;
+}
+
+.legal-prose h3 {
+  color: #111827;
+  font-size: 16.5px;
+  font-weight: 700;
+  margin-top: 1.75rem;
+}
+
+.legal-prose strong {
+  color: #111827;
+  font-weight: 600;
+}
+
+.legal-prose a {
+  color: #2563eb;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.legal-prose a:hover {
+  color: #1d4ed8;
+}
+
+.legal-prose ul,
+.legal-prose ol {
+  padding-left: 1.35rem;
+}
+
+.legal-prose ul {
+  list-style: disc;
+}
+
+.legal-prose ol {
+  list-style: decimal;
+}
+
+.legal-prose li + li {
+  margin-top: 0.4rem;
+}
+
+.legal-prose code {
+  background: #f1f5f9;
+  border-radius: 4px;
+  color: #0f172a;
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 13px;
+  padding: 1px 5px;
+}
+
+/* Tables carry the scope, sub-processor and cookie inventories. Wrapped in an
+   `overflow-x-auto` div by the pages so a narrow phone scrolls the table, not the page. */
+.legal-prose table {
+  border-collapse: collapse;
+  font-size: 14px;
+  min-width: 34rem;
+  width: 100%;
+}
+
+.legal-prose th,
+.legal-prose td {
+  border: 1px solid #e5e7eb;
+  padding: 0.6rem 0.75rem;
+  text-align: left;
+  vertical-align: top;
+}
+
+.legal-prose thead th {
+  background: #f8fafc;
+  color: #111827;
+  font-weight: 600;
+  white-space: nowrap;
+}
