@@ -1,6 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
 
+import { CONTACT_EMAIL } from "@/lib/site";
+
 // The footer renders on the legal pages too, where none of the home page's sections exist.
 // Root-relative fragments (`/#features`) resolve from any route — including the home page
 // itself, where Next treats them as a same-page hash — so they replace the bare `#features`
@@ -19,7 +21,7 @@ const FOOTER_LINKS = [
     links: [
       { name: "About Us", href: "#" },
       { name: "Blog", href: "#" },
-      { name: "Contact", href: "#" },
+      { name: "Contact", href: `mailto:${CONTACT_EMAIL}` },
     ],
   },
   {
@@ -92,16 +94,26 @@ export default function Footer() {
                   {group.title}
                 </h4>
                 <ul className="space-y-4">
-                  {group.links.map((link) => (
-                    <li key={link.name}>
-                      <Link
-                        href={link.href}
-                        className="text-[15px] text-gray-500 hover:text-[#2563eb] transition-colors font-medium"
-                      >
-                        {link.name}
-                      </Link>
-                    </li>
-                  ))}
+                  {group.links.map((link) => {
+                    const className =
+                      "text-[15px] text-gray-500 hover:text-[#2563eb] transition-colors font-medium";
+                    // `next/link` exists to route; a mailto: has nothing to route to, and
+                    // the rest of the site already uses plain anchors for links that leave
+                    // it.
+                    return (
+                      <li key={link.name}>
+                        {link.href.startsWith("mailto:") ? (
+                          <a href={link.href} className={className}>
+                            {link.name}
+                          </a>
+                        ) : (
+                          <Link href={link.href} className={className}>
+                            {link.name}
+                          </Link>
+                        )}
+                      </li>
+                    );
+                  })}
                 </ul>
               </div>
             ))}
