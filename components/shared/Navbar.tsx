@@ -4,6 +4,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { useState, useEffect } from "react";
 
+import { SIGN_IN_URL } from "@/lib/site";
+
 const NAV_LINKS = [
   { label: "HOME", href: "#home" },
   { label: "HOW IT WORKS", href: "#how-it-works" },
@@ -113,13 +115,13 @@ export default function Navbar() {
               })}
             </nav>
 
-            {/* CTA button – immediately after nav links */}
+            {/* CTA button – immediately after nav links. Cross-origin: the app is a
+                separate deployment, so this is a plain anchor, not a route. */}
             <a
-              href="#home"
-              onClick={(e) => handleNavClick(e, "#home", "HOME")}
+              href={SIGN_IN_URL}
               className="ml-6 bg-[#2563eb] hover:bg-[#1d4ed8] active:bg-[#1e40af] text-white text-[13px] font-bold tracking-widest px-6 py-[11px] rounded-lg transition-colors duration-200 whitespace-nowrap"
             >
-              GET STARTED
+              LOGIN
             </a>
           </div>
         </div>
@@ -169,11 +171,10 @@ export default function Navbar() {
             );
           })}
           <a
-            href="#home"
-            onClick={(e) => handleNavClick(e, "#home", "HOME")}
+            href={SIGN_IN_URL}
             className="mt-2 bg-[#2563eb] hover:bg-[#1d4ed8] text-white text-[13px] font-bold tracking-widest px-5 py-3 rounded-lg text-center"
           >
-            GET STARTED
+            LOGIN
           </a>
         </nav>
       </div>

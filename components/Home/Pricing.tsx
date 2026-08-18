@@ -2,6 +2,7 @@
 
 import { useRef, useState } from "react";
 import FadeIn from "@/components/shared/FadeIn";
+import { CONTACT_EMAIL, SIGN_UP_URL, checkoutUrl } from "@/lib/site";
 
 /**
  * Where these numbers come from
@@ -30,19 +31,6 @@ import FadeIn from "@/components/shared/FadeIn";
  * up against `plans.code`, and turned into a Stripe price. Renaming a tier here without
  * renaming it in the database breaks checkout for that card.
  */
-
-/** Enterprise is negotiated, so its card sends the visitor to a person rather than a signup. */
-const ENTERPRISE_CONTACT_EMAIL = "pm_atlas@quantumsoftwareinc.onmicrosoft.com";
-
-/**
- * Where the product lives. This is a separate deployment from the marketing site, so every
- * CTA is a cross-origin link rather than a route.
- *
- * `NEXT_PUBLIC_*` values are inlined by `next build`, so this is fixed per image — the
- * Dockerfile takes it as a build arg (docker-compose.yml already passes one) and stage is
- * the fallback for a local `pnpm dev` with no env file.
- */
-const APP_URL = process.env.NEXT_PUBLIC_APP_URL ?? "https://stage.officesyncpro.com";
 
 type BillingCycle = "monthly" | "yearly";
 
@@ -158,9 +146,9 @@ const PLANS: PricingPlan[] = [
  * off to Stripe Checkout. Enterprise is negotiated, so it opens an email.
  */
 const ctaHref = (plan: PricingPlan, cycle: BillingCycle): string => {
-  if (plan.code === "enterprise") return `mailto:${ENTERPRISE_CONTACT_EMAIL}`;
-  if (plan.code === "free") return `${APP_URL}/signup`;
-  return `${APP_URL}/subscribe?plan=${plan.code}&interval=${cycle === "yearly" ? "year" : "month"}`;
+  if (plan.code === "enterprise") return `mailto:${CONTACT_EMAIL}`;
+  if (plan.code === "free") return SIGN_UP_URL;
+  return checkoutUrl(plan.code, cycle === "yearly" ? "year" : "month");
 };
 
 /** `$8.50`, but `$102` rather than `$102.00` — cents only appear when they exist. */
