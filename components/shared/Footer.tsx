@@ -1,13 +1,17 @@
 import Image from "next/image";
 import Link from "next/link";
 
+// The footer renders on the legal pages too, where none of the home page's sections exist.
+// Root-relative fragments (`/#features`) resolve from any route — including the home page
+// itself, where Next treats them as a same-page hash — so they replace the bare `#features`
+// links that used to no-op everywhere but `/`.
 const FOOTER_LINKS = [
   {
     title: "PRODUCT",
     links: [
-      { name: "Features", href: "#features" },
-      { name: "How It Works", href: "#how-it-works" },
-      { name: "Product Walkthrough", href: "#walkthrough" },
+      { name: "Features", href: "/#features" },
+      { name: "How It Works", href: "/#how-it-works" },
+      { name: "Product Walkthrough", href: "/#walkthrough" },
     ],
   },
   {
@@ -21,9 +25,9 @@ const FOOTER_LINKS = [
   {
     title: "LEGAL",
     links: [
-      { name: "Privacy Policy", href: "#" },
-      { name: "Terms of Service", href: "#" },
-      { name: "Cookie Policy", href: "#" },
+      { name: "Privacy Policy", href: "/privacy-policy" },
+      { name: "Terms of Service", href: "/terms-of-service" },
+      { name: "Cookie Policy", href: "/cookie-policy" },
     ],
   },
 ];

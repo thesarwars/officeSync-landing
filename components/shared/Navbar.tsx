@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useState, useEffect } from "react";
 
 import { SIGN_IN_URL } from "@/lib/site";
@@ -18,6 +19,11 @@ export default function Navbar() {
   const [activeSection, setActiveSection] = useState("HOME");
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+
+  // The nav is shared with the legal pages, where none of the `#section` targets exist. On
+  // those routes the links have to become real navigations back to the home page rather than
+  // scroll gestures, or every item silently does nothing.
+  const isHome = usePathname() === "/";
 
   useEffect(() => {
     const handleScroll = () => {
@@ -49,14 +55,20 @@ export default function Navbar() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
+  /** `#features` on the home page, `/#features` anywhere else. */
+  const sectionHref = (href: string) => (isHome ? href : `/${href}`);
+
   const handleNavClick = (
     e: React.MouseEvent<HTMLAnchorElement>,
     href: string,
     label: string
   ) => {
+    setMenuOpen(false);
+    // Off the home page there is nothing to scroll to — let the browser follow `/#features`
+    // and land on the section after the home page loads.
+    if (!isHome) return;
     e.preventDefault();
     setActiveSection(label);
-    setMenuOpen(false);
     const id = href.replace("#", "");
     const el = document.getElementById(id);
     if (el) {
@@ -95,7 +107,7 @@ export default function Navbar() {
                 return (
                   <a
                     key={label}
-                    href={href}
+                    href={sectionHref(href)}
                     onClick={(e) => handleNavClick(e, href, label)}
                     className={`relative px-4 lg:px-5 pb-[22px] pt-[22px] text-[13px] font-semibold tracking-wider transition-colors duration-200 leading-none whitespace-nowrap ${
                       isActive
@@ -158,7 +170,7 @@ export default function Navbar() {
             return (
               <a
                 key={label}
-                href={href}
+                href={sectionHref(href)}
                 onClick={(e) => handleNavClick(e, href, label)}
                 className={`px-3 py-3 text-[13px] font-semibold tracking-wider rounded-lg transition-colors ${
                   isActive
