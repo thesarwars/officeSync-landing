@@ -13,6 +13,14 @@
 export const APP_URL =
   process.env.NEXT_PUBLIC_APP_URL ?? "https://app.officesyncpro.com";
 
+/**
+ * Where this marketing site itself is served. Fixed rather than env-driven on purpose: it is
+ * the canonical origin every page declares to crawlers and social scrapers, so a preview
+ * deployment of this same site should still point them at production rather than at itself.
+ * `www.officesyncpro.com` 301s here, so the apex is the canonical form.
+ */
+export const SITE_URL = "https://officesyncpro.com";
+
 /** Sales and enterprise enquiries — the demo request and the Enterprise pricing card. */
 export const CONTACT_EMAIL = "pm_atlas@quantumsoftwareinc.onmicrosoft.com";
 

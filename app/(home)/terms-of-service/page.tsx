@@ -14,12 +14,14 @@ import {
   REGISTERED_ADDRESS,
   UPDATED_DATE,
 } from "@/lib/legal";
+import { pageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
-  title: `Terms of Service · ${PRODUCT_NAME}`,
+export const metadata: Metadata = pageMetadata({
+  title: "Terms of Service",
   description:
     "The agreement between you and OfficeSyncPro: accounts, plans and billing, acceptable use, who owns what, and how either side can end it.",
-};
+  path: "/terms-of-service",
+});
 
 const mailto = `mailto:${LEGAL_CONTACT_EMAIL}`;
 
