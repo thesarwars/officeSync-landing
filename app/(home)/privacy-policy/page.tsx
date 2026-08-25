@@ -20,12 +20,14 @@ import {
   REGISTERED_ADDRESS,
   UPDATED_DATE,
 } from "@/lib/legal";
+import { pageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
-  title: `Privacy Policy · ${PRODUCT_NAME}`,
+export const metadata: Metadata = pageMetadata({
+  title: "Privacy Policy",
   description:
     "What OfficeSyncPro collects from your Microsoft 365 account, why, who else sees it, how long it is kept, and the rights you have over it.",
-};
+  path: "/privacy-policy",
+});
 
 const mailto = `mailto:${LEGAL_CONTACT_EMAIL}`;
 

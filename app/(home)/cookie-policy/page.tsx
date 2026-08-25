@@ -14,12 +14,14 @@ import {
   PRODUCT_NAME,
   UPDATED_DATE,
 } from "@/lib/legal";
+import { pageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
-  title: `Cookie Policy · ${PRODUCT_NAME}`,
+export const metadata: Metadata = pageMetadata({
+  title: "Cookie Policy",
   description:
     "Every cookie OfficeSyncPro sets, what it is for, how long it lasts — and confirmation that we run no analytics or advertising trackers.",
-};
+  path: "/cookie-policy",
+});
 
 const mailto = `mailto:${LEGAL_CONTACT_EMAIL}`;
 
