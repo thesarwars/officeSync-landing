@@ -95,7 +95,7 @@ const SECTIONS: LegalSection[] = [
           own security policy, including multi-factor authentication, applies.
         </p>
         <ul>
-          <li>You must be at least 16 years old and able to enter a contract.</li>
+          <li>You must be at least 18 years old and able to enter a contract.</li>
           <li>
             You are responsible for everything that happens under your account and for
             the conduct of the Members and Guests you invite.
